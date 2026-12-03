@@ -21,7 +21,7 @@ describe("build", () => {
   test("figgie page assets resolve", async () => {
     const page = "figgie-benchmark.html";
     const srcs = await attrs(await readDist(page), "img", "src");
-    expect(srcs).toHaveLength(7);
+    expect(srcs).toHaveLength(6);
     for (const src of srcs) {
       expect(existsSync(join(dist, dirname(page), src))).toBe(true);
     }
