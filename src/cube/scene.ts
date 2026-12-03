@@ -52,7 +52,7 @@ export function mountCube(el: HTMLElement, opts: { reducedMotion?: boolean } = {
   let state: CubeState = createCube();
   const mesh = new InstancedMesh(
     new RoundedBoxGeometry(CUBIE, CUBIE, CUBIE, 4, 0.04),
-    new MeshStandardMaterial({ color: 0x3e4655, metalness: 0.1, roughness: 0.55 }),
+    new MeshStandardMaterial({ color: 0x58637e, metalness: 0.1, roughness: 0.55 }),
     state.cubies.length,
   );
   const group = new Group();
