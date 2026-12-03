@@ -3,10 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>koji wong</title>
+    <title>Koji's Portfolio</title>
+    <meta name="author" content="Koji Wong" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kojirwong.dev" />
+    <meta property="og:title" content="Koji's Portfolio" />
+    <meta property="og:image" content="/thumbnail.png" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://kojirwong.dev" />
+    <meta property="twitter:title" content="Koji's Portfolio" />
+    <meta property="twitter:image" content="/thumbnail.png" />
+
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
+    <main class="frame">
+      <figure class="cube-figure">
+        <div id="cube"></div>
+        <figcaption class="caption">fig. 1 — cube</figcaption>
+      </figure>
+
+      <hr class="rule" />
+
+      <p><strong>hey, i'm koji.</strong> <span class="placeholder">[bio placeholder: one or two lines on what you do now.]</span></p>
+      <p class="placeholder">[bio placeholder: background, interests.]</p>
+
+      <hr class="rule" />
+
+      <p class="links">
+        <a href="mailto:k.r.wong@wustl.edu">email</a>
+        <span class="dim" aria-hidden="true">·</span>
+        <a href="https://github.com/koji0701">github</a>
+        <span class="dim" aria-hidden="true">·</span>
+        <a href="https://linkedin.com/in/koji-wong-452285225/">linkedin</a>
+        <span class="dim" aria-hidden="true">·</span>
+        <a href="https://x.com/kojirwong">x</a>
+      </p>
+    </main>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

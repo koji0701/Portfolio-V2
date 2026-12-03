@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Paper Mono";
+  src: url("./fonts/PaperMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f4ec;
+  --ink: #1f1f1c;
+  --ink-dim: #6b6a63;
+  --stitch: #7f9bd6;
+  --column: 640px;
+  --pad: 32px;
+  --font: "Paper Mono", ui-monospace, monospace;
+  --stitch-v: repeating-linear-gradient(to bottom, var(--stitch) 0 4px, transparent 4px 8px);
+  --stitch-h: repeating-linear-gradient(to right, var(--stitch) 0 4px, transparent 4px 8px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/26px var(--font);
+}
+
+/* frame */
+
+.frame {
+  position: relative;
+  width: min(var(--column), 100% - 32px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 96px var(--pad) 64px;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--stitch-v);
+}
+
+.frame::before {
+  left: 0;
+}
+
+.frame::after {
+  right: 0;
+}
+
+.rule {
+  height: 1px;
+  margin: 40px calc(-1 * var(--pad));
+  border: 0;
+  background: var(--stitch-h);
+}
+
+@media (max-width: 520px) {
+  :root {
+    --pad: 20px;
+  }
+
+  .frame {
+    padding-top: 56px;
+  }
+}
+
+/* type */
+
+p {
+  margin: 0 0 1.25em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink-dim);
+}
+
+a:focus-visible {
+  outline: 1px dashed var(--stitch);
+  outline-offset: 3px;
+}
+
+.caption {
+  margin-top: 12px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.dim {
+  color: var(--ink-dim);
+}
+
+.placeholder {
+  color: var(--ink-dim);
+}
+
+/* home */
+
+.cube-figure {
+  margin: 0;
+}
+
+#cube {
+  width: 120px;
+  height: 120px;
+}
+
+#cube canvas {
+  display: block;
+}
+
+.links {
+  margin: 0;
+}
