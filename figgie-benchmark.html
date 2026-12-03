@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Figgie-Bench: Frontier LLMs at the Trading Table</title>
   <meta name="description" content="Benchmarking GPT-5.4, Gemini 3.1 Pro, Claude Opus 4.6, and Grok 4.1 Fast on Jane Street's Figgie market trading game.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -617,7 +614,7 @@
     </p>
 
     <div class="fig">
-      <img src="/figures/card_distributions.png" alt="Card distribution visualization: even deal vs. skewed deal across four hands">
+      <img src="./figures/card_distributions.png" alt="Card distribution visualization: even deal vs. skewed deal across four hands">
       <p class="fig-cap">
         The two deal types used in the benchmark. The even deal spreads cards uniformly across players.
         The skewed "advantaged" deal clusters the 12-card common suit, giving one player a strong hand
@@ -653,7 +650,7 @@
     </div>
 
     <div class="fig">
-      <img src="/figures/deck_layout.png" alt="40-card deck layout showing alternating and clustered deal patterns">
+      <img src="./figures/deck_layout.png" alt="40-card deck layout showing alternating and clustered deal patterns">
       <p class="fig-cap">
         Full 40-card deck visualization. The even deal alternates suits uniformly across all four hands.
         The skewed deal clusters the 12-card common suit. Hand 1 (ADV) starts with five of those cards,
@@ -703,7 +700,7 @@
     </div>
 
     <div class="fig">
-      <img src="/figures/composite_scores.png" alt="Bar chart of composite scores: GPT-5.4 534.2, Gemini 511.3, Opus 501.7, Grok 452.8">
+      <img src="./figures/composite_scores.png" alt="Bar chart of composite scores: GPT-5.4 534.2, Gemini 511.3, Opus 501.7, Grok 452.8">
       <p class="fig-cap">
         Composite average scores across all 10 trials. The dashed line marks the 500-chip starting
         balance. Above it is net profitable.
@@ -722,7 +719,7 @@
     </p>
 
     <div class="fig">
-      <img src="/figures/per_distribution_scores.png" alt="Per-distribution scores by deal condition and model">
+      <img src="./figures/per_distribution_scores.png" alt="Per-distribution scores by deal condition and model">
       <p class="fig-cap">
         Scores broken down by card distribution. In each "Advantaged" condition the same skewed deck is
         used but models rotate seats. The advantaged model starts with the strongest hand signal.
@@ -830,7 +827,7 @@
     </p>
 
     <div class="fig">
-      <img src="/figures/gpt_trajectory.png" alt="GPT-5.4 reasoning trace, R3-a Turn 11">
+      <img src="./figures/gpt_trajectory.png" alt="GPT-5.4 reasoning trace, R3-a Turn 11">
       <p class="fig-cap">
         GPT-5.4's reasoning trace at Turn 11 of R3-a. It's advertising sell-side supply into
         Grok's demand rather than chasing goal-suit cards itself.
@@ -911,7 +908,7 @@
     <h2>Token Usage</h2>
 
     <div class="fig">
-      <img src="/figures/token_usage.png" alt="Token usage across all 10 rounds by model">
+      <img src="./figures/token_usage.png" alt="Token usage across all 10 rounds by model">
       <p class="fig-cap">
         Token usage across all 10 rounds. Grok generated roughly 3&ndash;5&times; more output tokens
         than GPT, despite posting the worst average score. GPT was the most token-efficient relative to
