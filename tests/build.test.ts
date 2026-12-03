@@ -107,4 +107,28 @@ describe("build", () => {
   test("homepage has no placeholder copy left", async () => {
     expect(await readDist("index.html")).not.toContain("placeholder");
   });
+
+  test("analytics is built in production mode", async () => {
+    const scripts = readdirSync(dist).filter((f) => f.endsWith(".js"));
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const file of scripts) {
+      expect(await readDist(file)).not.toContain('return"development"');
+    }
+  });
+
+  test("asset urls are root-absolute so nested 404s stay styled", async () => {
+    for (const page of ["index.html", "figgie-benchmark.html", "404.html"]) {
+      const html = await readDist(page);
+      const urls = [...(await attrs(html, "link[href]", "href")), ...(await attrs(html, "script[src]", "src"))];
+      expect(urls.length).toBeGreaterThan(0);
+      for (const url of urls) expect(url.startsWith("/")).toBe(true);
+    }
+  });
+
+  test("figgie page has a link preview", async () => {
+    const html = await readDist("figgie-benchmark.html");
+    expect(await attrs(html, 'meta[property="og:image"]', "content")).toEqual(["/thumbnail.png"]);
+    expect(await attrs(html, 'meta[property="og:title"]', "content")).toHaveLength(1);
+    expect(await attrs(html, 'meta[property="twitter:card"]', "content")).toEqual(["summary_large_image"]);
+  });
 });

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun ./index.html ./figgie-benchmark.html ./404.html",
-    "build": "rm -rf dist && bun build ./index.html ./figgie-benchmark.html ./404.html --outdir dist --minify && cp -R public/. dist/",
+    "build": "rm -rf dist && NODE_ENV=production bun build ./index.html ./figgie-benchmark.html ./404.html --outdir dist --production --public-path / && cp -R public/. dist/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
