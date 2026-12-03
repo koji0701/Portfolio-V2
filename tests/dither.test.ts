@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { BAYER4, isLit } from "../src/dither";
+import { BAYER4, GUTTER_PX, CELL_PX, isLit, layout } from "../src/dither";
 
 const COLS = 210;
 const ROWS = 60;
@@ -37,5 +37,16 @@ describe("dither", () => {
 
   test("density stays light even at the edges", () => {
     expect(litIn(0, 0, 16, 16) / 256).toBeLessThan(0.25);
+  });
+
+  test("pattern keeps a gutter from every edge of the box", () => {
+    for (const [w, h] of [[640, 184], [390, 184], [351, 190], [1000, 200]] as const) {
+      const { cols, rows, left, top } = layout(w, h);
+      const right = w - left - cols * CELL_PX;
+      const bottom = h - top - rows * CELL_PX;
+      for (const margin of [left, top, right, bottom]) expect(margin).toBeGreaterThanOrEqual(GUTTER_PX);
+      expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+      expect(Math.abs(top - bottom)).toBeLessThanOrEqual(1);
+    }
   });
 });

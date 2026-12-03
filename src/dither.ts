@@ -5,7 +5,9 @@ export const BAYER4 = [
   [15, 7, 13, 5],
 ] as const;
 
-const CELL_PX = 3;
+export const CELL_PX = 3;
+// Two cells of breathing room so no dot lands on a rail or the divider below.
+export const GUTTER_PX = 6;
 const ALPHA = 0.38;
 const MAX_DENSITY = 0.19;
 // Never dropping below the lowest Bayer level keeps one cell per 4×4 block lit,
@@ -21,16 +23,30 @@ function density(x: number, y: number, cols: number, rows: number): number {
   return Math.max(FLOOR, ramp * MAX_DENSITY);
 }
 
+export type Layout = { cols: number; rows: number; left: number; top: number };
+
+export function layout(width: number, height: number): Layout {
+  const cols = Math.max(0, Math.floor((width - 2 * GUTTER_PX) / CELL_PX));
+  const rows = Math.max(0, Math.floor((height - 2 * GUTTER_PX) / CELL_PX));
+  return {
+    cols,
+    rows,
+    left: Math.round((width - cols * CELL_PX) / 2),
+    top: Math.round((height - rows * CELL_PX) / 2),
+  };
+}
+
 export function isLit(x: number, y: number, cols: number, rows: number): boolean {
   return density(x, y, cols, rows) > (BAYER4[y % 4]![x % 4]! + 0.5) / 16;
 }
 
 function paint(el: HTMLElement, canvas: HTMLCanvasElement): void {
   const { width, height } = el.getBoundingClientRect();
-  const cols = Math.ceil(width / CELL_PX);
-  const rows = Math.ceil(height / CELL_PX);
+  const { cols, rows, left, top } = layout(width, height);
   canvas.width = cols;
   canvas.height = rows;
+  canvas.style.left = `${left}px`;
+  canvas.style.top = `${top}px`;
   // One canvas pixel per cell, scaled up crisply, keeps every dot exactly CELL_PX square.
   canvas.style.width = `${cols * CELL_PX}px`;
   canvas.style.height = `${rows * CELL_PX}px`;
