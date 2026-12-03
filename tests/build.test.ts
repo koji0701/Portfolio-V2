@@ -147,4 +147,9 @@ describe("build", () => {
       .text();
     expect(decorative).toBe(5);
   });
+
+  test("paper is the softened warm white that complements the blues", async () => {
+    const css = await Promise.all(readdirSync(dist).filter((f) => f.endsWith(".css")).map((f) => readDist(f)));
+    expect(css.some((c) => c.includes("--paper:#f7f6f1"))).toBe(true);
+  });
 });
