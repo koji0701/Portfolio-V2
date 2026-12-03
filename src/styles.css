@@ -247,9 +247,15 @@ a.org {
 
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 24px 0;
+}
+
+@media (max-width: 420px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .stat-card {
@@ -267,6 +273,10 @@ a.org {
   align-items: center;
   gap: 8px;
   font-size: 13px;
+}
+
+/* Chips sit in table headers, which scroll; stat names must wrap on phones. */
+.chip {
   white-space: nowrap;
 }
 
