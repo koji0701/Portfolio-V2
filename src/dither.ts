@@ -6,8 +6,8 @@ export const BAYER4 = [
 ] as const;
 
 export const CELL_PX = 3;
-// One cell of breathing room so no dot lands on a rail or the divider below.
-export const GUTTER_PX = 3;
+// Breathing room so no dot lands on a rail or the divider below.
+export const GUTTER_PX = 4;
 const ALPHA = 0.38;
 const MAX_DENSITY = 0.19;
 // Never dropping below the lowest Bayer level keeps one cell per 4×4 block lit,
