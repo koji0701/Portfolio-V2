@@ -164,6 +164,32 @@ a.org {
   pointer-events: none;
 }
 
+.lead {
+  margin-bottom: 8px;
+}
+
+/* Markers are single dither cells in stitch blue, so the list reads as part of the same grid. */
+.experience {
+  margin: 0 0 1.25em;
+  padding: 0;
+  list-style: none;
+}
+
+.experience li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.experience li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  background: var(--stitch);
+}
+
 .links {
   margin: 0;
   font-size: 13px;

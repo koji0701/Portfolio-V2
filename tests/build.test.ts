@@ -101,6 +101,7 @@ describe("build", () => {
       "https://washu.edu",
       "https://sig.com",
       "https://www.onemedical.com",
+      "https://www.capitalone.com",
       "https://www.codefour.us",
       "https://access.nyc.gov",
     ]);
@@ -137,7 +138,7 @@ describe("build", () => {
   test("each org link carries a small decorative logo that ships with the site", async () => {
     const html = await readDist("index.html");
     const srcs = await attrs(html, "a.org img.logo", "src");
-    expect(srcs).toHaveLength(5);
+    expect(srcs).toHaveLength(6);
     for (const src of srcs) expect(existsSync(join(dist, src))).toBe(true);
     // HTMLRewriter reports an empty attribute value as null, so check presence and emptiness directly.
     let decorative = 0;
@@ -145,11 +146,22 @@ describe("build", () => {
       .on("a.org img.logo", { element: (el) => void (el.hasAttribute("alt") && !el.getAttribute("alt") && decorative++) })
       .transform(new Response(html))
       .text();
-    expect(decorative).toBe(5);
+    expect(decorative).toBe(6);
   });
 
   test("paper is the softened warm white that complements the blues", async () => {
     const css = await Promise.all(readdirSync(dist).filter((f) => f.endsWith(".css")).map((f) => readDist(f)));
     expect(css.some((c) => c.includes("--paper:#f7f6f1"))).toBe(true);
+  });
+
+  test("experience is a short list pairing each place with what I did there", async () => {
+    const items = await text(await readDist("index.html"), "ul.experience li");
+    expect(items).toEqual([
+      "Amazon One Medical: patient care systems",
+      "Capital One: external miles transfer",
+      "Code Four (YC X25): built the redactions product",
+      "WashU: sim2real research",
+      "access.nyc.gov: benefits access",
+    ]);
   });
 });
