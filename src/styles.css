@@ -122,19 +122,32 @@ a.org {
 
 /* home */
 
-.cube-figure {
-  margin: 0;
+.home {
+  padding-top: 0;
 }
 
-.home {
-  padding-top: 40px;
+/* The figure fills the whole top box, rail to rail, so the dither reaches every edge. */
+.cube-figure {
+  position: relative;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--pad));
+  padding: 40px var(--pad) 24px;
 }
 
 .cube-figure + .rule {
-  margin-top: 24px;
+  margin-top: 0;
+}
+
+.dither {
+  position: absolute;
+  top: 0;
+  left: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 
 #cube {
+  position: relative;
   width: 120px;
   height: 120px;
   margin-inline: auto;
