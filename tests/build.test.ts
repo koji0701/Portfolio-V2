@@ -172,4 +172,9 @@ describe("build", () => {
     expect(html.indexOf('class="experience"')).toBeGreaterThan(html.indexOf("unrelated things are interesting"));
     expect(html.indexOf('class="lead"')).toBeGreaterThan(html.indexOf("unrelated things are interesting"));
   });
+
+  test("org link underlines stop before the colon", async () => {
+    const names = await text(await readDist("index.html"), "a.org");
+    for (const name of names) expect(name.endsWith(":")).toBe(false);
+  });
 });
