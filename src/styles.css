@@ -126,6 +126,14 @@ a.org {
   margin: 0;
 }
 
+.home {
+  padding-top: 40px;
+}
+
+.cube-figure + .rule {
+  margin-top: 24px;
+}
+
 #cube {
   width: 120px;
   height: 120px;
