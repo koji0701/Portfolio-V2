@@ -113,11 +113,22 @@ a:focus-visible {
   color: var(--ink-dim);
 }
 
-/* Org links borrow the rails' stitch so they read as part of the same paper. */
+/* Org links borrow the rails' stitch so they read as part of the same paper.
+   The stitch starts after the logo, and nowrap keeps it one unbroken run. */
 a.org {
+  --logo: 14px;
+  --logo-gap: 5px;
+  white-space: nowrap;
   text-decoration: none;
   padding-bottom: 2px;
-  background: var(--stitch-h) left bottom / 100% 1px no-repeat;
+  background: var(--stitch-h) right bottom / calc(100% - var(--logo) - var(--logo-gap)) 1px no-repeat;
+}
+
+.logo {
+  width: var(--logo);
+  height: var(--logo);
+  margin-right: var(--logo-gap);
+  vertical-align: -2px;
 }
 
 /* home */

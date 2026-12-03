@@ -133,4 +133,18 @@ describe("build", () => {
     expect(await attrs(html, 'meta[property="og:title"]', "content")).toHaveLength(1);
     expect(await attrs(html, 'meta[property="twitter:card"]', "content")).toEqual(["summary_large_image"]);
   });
+
+  test("each org link carries a small decorative logo that ships with the site", async () => {
+    const html = await readDist("index.html");
+    const srcs = await attrs(html, "a.org img.logo", "src");
+    expect(srcs).toHaveLength(5);
+    for (const src of srcs) expect(existsSync(join(dist, src))).toBe(true);
+    // HTMLRewriter reports an empty attribute value as null, so check presence and emptiness directly.
+    let decorative = 0;
+    await new HTMLRewriter()
+      .on("a.org img.logo", { element: (el) => void (el.hasAttribute("alt") && !el.getAttribute("alt") && decorative++) })
+      .transform(new Response(html))
+      .text();
+    expect(decorative).toBe(5);
+  });
 });
