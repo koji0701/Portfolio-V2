@@ -138,8 +138,7 @@ a.org {
   margin-top: 0;
 }
 
-.dither,
-.trace {
+.dither {
   position: absolute;
   top: 0;
   left: 0;

@@ -44,7 +44,7 @@ describe("build", () => {
     expect(hrefs.filter((h) => h.includes("figgie"))).toEqual([]);
   });
 
-  test("homepage top box holds the trace figure, not the cube", async () => {
+  test("homepage top box holds the figure, not the cube", async () => {
     const html = await readDist("index.html");
     expect(await attrs(html, "figure.figure", "class")).toEqual(["figure"]);
     expect(await attrs(html, "#cube", "id")).toEqual([]);
