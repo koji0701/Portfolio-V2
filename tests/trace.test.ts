@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { frameAt, planPair, type Node } from "../src/trace";
+import { frameAt, planPair, runs, schedule, type Node } from "../src/trace";
 
 function mulberry32(seed: number): () => number {
   return () => {
@@ -90,5 +90,53 @@ describe("trace", () => {
 
   test("a frame stamped just before the cycle start draws nothing instead of breaking", () => {
     expect(frameAt(-0.004)).toEqual({ draw: 0, alpha: 1, done: false });
+  });
+
+  test("a line splits into straight runs that rebuild it exactly", () => {
+    eachPair(({ left, right }) => {
+      for (const path of [left, right]) {
+        const parts = runs(path);
+        for (const run of parts) {
+          expect(run.length).toBeGreaterThanOrEqual(2);
+          const straight = run.every((n) => n.x === run[0]!.x) || run.every((n) => n.y === run[0]!.y);
+          expect(straight).toBe(true);
+        }
+        for (let i = 1; i < parts.length; i++) expect(parts[i]![0]).toEqual(parts[i - 1]!.at(-1)!);
+        const rebuilt = [parts[0]![0]!, ...parts.flatMap((run) => run.slice(1))];
+        expect(rebuilt).toEqual(path);
+      }
+    });
+  });
+
+  test("every run gets a slot that finishes inside the draw window", () => {
+    const rng = mulberry32(11);
+    for (let i = 0; i < 200; i++) {
+      const lengths = Array.from({ length: 2 + Math.floor(rng() * 8) }, () => 1 + Math.floor(rng() * 20));
+      for (const { start, end } of schedule(lengths, rng)) {
+        expect(start).toBeGreaterThanOrEqual(0);
+        expect(end).toBeGreaterThan(start);
+        expect(end).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  test("runs draw in parallel and sometimes out of order", () => {
+    const rng = mulberry32(12);
+    let overlapping = 0;
+    let jumpsAhead = 0;
+    for (let i = 0; i < 200; i++) {
+      const slots = schedule([6, 3, 9, 2, 5, 4], rng);
+      for (let j = 1; j < slots.length; j++) {
+        if (slots[j]!.start < slots[j - 1]!.end) overlapping++;
+        if (slots[j]!.start < slots[j - 1]!.start) jumpsAhead++;
+      }
+    }
+    expect(overlapping).toBeGreaterThan(500);
+    expect(jumpsAhead).toBeGreaterThan(100);
+  });
+
+  test("longer runs take longer to draw", () => {
+    const [short, long] = schedule([1, 20], mulberry32(13));
+    expect(long!.end - long!.start).toBeGreaterThan(short!.end - short!.start);
   });
 });

@@ -56,6 +56,39 @@ export function planPair(nodesX: number, nodesY: number, rng: () => number): Pai
 }
 
 // rAF timestamps can land a few ms before the performance.now() that started the cycle.
+export type Slot = { start: number; end: number };
+
+export function runs(path: Node[]): Node[][] {
+  const parts: Node[][] = [];
+  let current = [path[0]!];
+  for (let i = 1; i < path.length; i++) {
+    const prev = path[i - 1]!;
+    const next = path[i]!;
+    const head = current[0]!;
+    const sameLine = current.length < 2 || (head.x === prev.x && prev.x === next.x) || (head.y === prev.y && prev.y === next.y);
+    if (!sameLine) {
+      parts.push(current);
+      current = [prev];
+    }
+    current.push(next);
+  }
+  parts.push(current);
+  return parts;
+}
+
+// Starts follow path order loosely; the random half lets later runs jump ahead,
+// which is what makes the line read as drawing in several places at once.
+export function schedule(lengths: number[], rng: () => number): Slot[] {
+  const longest = Math.max(...lengths);
+  return lengths.map((len, i) => {
+    const duration = 0.15 + 0.45 * (len / longest);
+    const room = 1 - duration;
+    const order = lengths.length > 1 ? i / (lengths.length - 1) : 0;
+    const start = room * (0.5 * order + 0.5 * rng());
+    return { start, end: start + duration };
+  });
+}
+
 export function frameAt(rawT: number): Frame {
   const t = Math.max(0, rawT);
   if (t < DRAW_S) return { draw: t / DRAW_S, alpha: 1, done: false };
@@ -94,8 +127,20 @@ export function mountTrace(el: HTMLElement, opts: { reducedMotion?: boolean } = 
   const color = getComputedStyle(el).getPropertyValue("--stitch").trim() || "#7f9bd6";
   let toPx: (n: Node) => { x: number; y: number } = (n) => n;
   let nodes = { x: 0, y: 0 };
+  type Line = { parts: Node[][]; slots: Slot[] };
   let pair: Pair | null = null;
+  let lines: Line[] = [];
   let started = 0;
+
+  const plan = () => {
+    pair = nodes.x >= 4 && nodes.y >= 2 ? planPair(nodes.x, nodes.y, Math.random) : null;
+    lines = pair
+      ? [pair.left, pair.right].map((path) => {
+          const parts = runs(path);
+          return { parts, slots: schedule(parts.map((run) => run.length - 1), Math.random) };
+        })
+      : [];
+  };
 
   const resize = () => {
     const { width, height } = el.getBoundingClientRect();
@@ -113,7 +158,7 @@ export function mountTrace(el: HTMLElement, opts: { reducedMotion?: boolean } = 
       x: grid.left + n.x * NODE_STEP_PX + CELL_PX / 2,
       y: grid.top + n.y * NODE_STEP_PX + CELL_PX / 2,
     });
-    pair = nodes.x >= 4 && nodes.y >= 2 ? planPair(nodes.x, nodes.y, Math.random) : null;
+    plan();
     started = performance.now();
   };
 
@@ -125,10 +170,13 @@ export function mountTrace(el: HTMLElement, opts: { reducedMotion?: boolean } = 
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
     ctx.lineWidth = 1;
-    for (const path of [pair.left, pair.right]) {
-      const pts = path.map(toPx);
-      strokePartial(ctx, pts, frame.draw);
-      square(ctx, pts[0]!, 3);
+    for (const { parts, slots } of lines) {
+      parts.forEach((run, i) => {
+        const { start, end } = slots[i]!;
+        const progress = Math.min(1, Math.max(0, (frame.draw - start) / (end - start)));
+        if (progress > 0) strokePartial(ctx, run.map(toPx), progress);
+      });
+      square(ctx, toPx(parts[0]![0]!), 3);
     }
     if (frame.draw >= 1) square(ctx, toPx(pair.meet), 5);
   };
@@ -147,7 +195,7 @@ export function mountTrace(el: HTMLElement, opts: { reducedMotion?: boolean } = 
   const tick = (now: number) => {
     const frame = frameAt((now - started) / 1000);
     if (frame.done) {
-      pair = planPair(nodes.x, nodes.y, Math.random);
+      plan();
       started = now;
     }
     render(frame);
