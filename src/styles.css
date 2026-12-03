@@ -137,11 +137,12 @@ a.org {
   padding-top: 0;
 }
 
-/* The figure fills the whole top box, rail to rail, so the dither reaches every edge. */
+/* The figure fills the whole top box, rail to rail, so the dither reaches every edge.
+   A fixed ratio keeps the desktop proportions on phones instead of a half-screen band. */
 .figure {
   position: relative;
   overflow: hidden;
-  height: 184px;
+  aspect-ratio: 640 / 184;
   margin: 0 calc(-1 * var(--pad));
 }
 
