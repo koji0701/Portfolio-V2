@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { BAYER4, GUTTER_PX, CELL_PX, isLit, layout } from "../src/dither";
+import { BAYER4, GUTTER_PX, CELL_PX, isLit, layout, orbAt } from "../src/dither";
 
 const COLS = 210;
 const ROWS = 60;
@@ -57,5 +57,46 @@ describe("dither", () => {
       expect((rows - 1) % 4).toBe(0);
       expect(isLit(cols - 1, rows - 1, cols, rows)).toBe(true);
     }
+  });
+
+  test("an orb sits in the middle of the box", () => {
+    let count = 0;
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        if (!orbAt(x, y, COLS, ROWS)) continue;
+        count++;
+        expect(Math.hypot(x - (COLS - 1) / 2, y - (ROWS - 1) / 2)).toBeLessThanOrEqual(16);
+      }
+    }
+    expect(count).toBeGreaterThan(150);
+  });
+
+  test("the orb shrinks to fit a short phone-sized box", () => {
+    const cols = 117;
+    const rows = 33;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (orbAt(x, y, cols, rows)) expect(Math.abs(y - (rows - 1) / 2)).toBeLessThanOrEqual(rows * 0.36);
+      }
+    }
+  });
+
+  test("the orb's rim dissolves instead of ending in a hard edge", () => {
+    const cx = (COLS - 1) / 2;
+    const cy = (ROWS - 1) / 2;
+    const ring = { lit: 0, all: 0 };
+    const core = { lit: 0, all: 0 };
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const d = Math.hypot(x - cx, y - cy);
+        // Lower-right half only, where the shading is dense enough for the rim to matter.
+        if (x < cx || y < cy) continue;
+        const bucket = d <= 8 ? core : d <= 16 && d > 12 ? ring : null;
+        if (!bucket) continue;
+        bucket.all++;
+        if (orbAt(x, y, COLS, ROWS)) bucket.lit++;
+      }
+    }
+    expect(ring.lit / ring.all).toBeLessThan(core.lit / core.all);
   });
 });

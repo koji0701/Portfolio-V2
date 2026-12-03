@@ -1,3 +1,5 @@
+import { ORB_INK, orbDot } from "./orb";
+
 export const BAYER4 = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -46,6 +48,16 @@ export function isLit(x: number, y: number, cols: number, rows: number): boolean
   return density(x, y, cols, rows) > (BAYER4[y % 4]![x % 4]! + 0.5) / 16;
 }
 
+const ORB_MAX_RADIUS = 16;
+// Keeps the orb inside a short phone-sized box with a little air above and below.
+const ORB_HEIGHT_SHARE = 0.36;
+const ORB_RIM_FADE = 0.3;
+
+export function orbAt(x: number, y: number, cols: number, rows: number): boolean {
+  const radius = Math.min(ORB_MAX_RADIUS, rows * ORB_HEIGHT_SHARE);
+  return orbDot(x, y, x - (cols - 1) / 2, y - (rows - 1) / 2, radius, ORB_RIM_FADE);
+}
+
 function paint(el: HTMLElement, canvas: HTMLCanvasElement): void {
   const { width, height } = el.getBoundingClientRect();
   const { cols, rows, left, top } = layout(width, height);
@@ -59,11 +71,17 @@ function paint(el: HTMLElement, canvas: HTMLCanvasElement): void {
 
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  ctx.fillStyle = getComputedStyle(el).getPropertyValue("--stitch").trim() || "#7f9bd6";
-  ctx.globalAlpha = ALPHA;
+  const stitch = getComputedStyle(el).getPropertyValue("--stitch").trim() || "#7f9bd6";
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
-      if (isLit(x, y, cols, rows)) ctx.fillRect(x, y, 1, 1);
+      if (orbAt(x, y, cols, rows)) {
+        ctx.fillStyle = ORB_INK;
+        ctx.globalAlpha = 1;
+      } else if (isLit(x, y, cols, rows)) {
+        ctx.fillStyle = stitch;
+        ctx.globalAlpha = ALPHA;
+      } else continue;
+      ctx.fillRect(x, y, 1, 1);
     }
   }
 }
