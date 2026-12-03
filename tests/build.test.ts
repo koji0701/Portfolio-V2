@@ -166,4 +166,10 @@ describe("build", () => {
       "A couple startups",
     ]);
   });
+
+  test("the experience list closes the bio, after the interests paragraph", async () => {
+    const html = await readDist("index.html");
+    expect(html.indexOf('class="experience"')).toBeGreaterThan(html.indexOf("unrelated things are interesting"));
+    expect(html.indexOf('class="lead"')).toBeGreaterThan(html.indexOf("unrelated things are interesting"));
+  });
 });
