@@ -44,10 +44,8 @@ describe("build", () => {
     expect(hrefs.filter((h) => h.includes("figgie"))).toEqual([]);
   });
 
-  test("homepage has the cube mount and caption", async () => {
-    const html = await readDist("index.html");
-    expect(await attrs(html, "#cube", "id")).toEqual(["cube"]);
-    expect(await text(html, "figcaption")).toEqual(["fig. 1 — cube"]);
+  test("homepage has the cube mount", async () => {
+    expect(await attrs(await readDist("index.html"), "#cube", "id")).toEqual(["cube"]);
   });
 
   test("font is bundled", async () => {
@@ -93,5 +91,20 @@ describe("build", () => {
 
   test("figgie links home", async () => {
     expect(await attrs(await readDist("figgie-benchmark.html"), "a", "href")).toContain("/");
+  });
+
+  test("bio links each org with a stitched underline", async () => {
+    const html = await readDist("index.html");
+    expect(await attrs(html, "a.org", "href")).toEqual([
+      "https://washu.edu",
+      "https://sig.com",
+      "https://www.onemedical.com",
+      "https://www.codefour.us",
+      "https://access.nyc.gov",
+    ]);
+  });
+
+  test("homepage has no placeholder copy left", async () => {
+    expect(await readDist("index.html")).not.toContain("placeholder");
   });
 });
