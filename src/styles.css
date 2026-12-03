@@ -127,34 +127,24 @@ a.org {
 }
 
 /* The figure fills the whole top box, rail to rail, so the dither reaches every edge. */
-.cube-figure {
+.figure {
   position: relative;
   overflow: hidden;
+  height: 184px;
   margin: 0 calc(-1 * var(--pad));
-  padding: 40px var(--pad) 24px;
 }
 
-.cube-figure + .rule {
+.figure + .rule {
   margin-top: 0;
 }
 
-.dither {
+.dither,
+.trace {
   position: absolute;
   top: 0;
   left: 0;
   image-rendering: pixelated;
   pointer-events: none;
-}
-
-#cube {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  margin-inline: auto;
-}
-
-#cube canvas {
-  display: block;
 }
 
 .links {

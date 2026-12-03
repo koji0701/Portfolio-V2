@@ -1,11 +1,9 @@
 import "./analytics";
-import { mountCube } from "./cube/scene";
 import { mountDither } from "./dither";
+import { mountTrace } from "./trace";
 
-const figure = document.querySelector<HTMLElement>(".cube-figure");
-if (figure) mountDither(figure);
-
-const cube = document.getElementById("cube");
-if (cube) {
-  mountCube(cube, { reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches });
+const figure = document.querySelector<HTMLElement>(".figure");
+if (figure) {
+  mountDither(figure);
+  mountTrace(figure, { reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
