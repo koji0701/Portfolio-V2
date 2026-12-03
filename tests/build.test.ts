@@ -21,7 +21,7 @@ describe("build", () => {
   test("figgie page assets resolve", async () => {
     const page = "figgie-benchmark.html";
     const srcs = await attrs(await readDist(page), "img", "src");
-    expect(srcs).toHaveLength(6);
+    expect(srcs).toHaveLength(7);
     for (const src of srcs) {
       expect(existsSync(join(dist, dirname(page), src))).toBe(true);
     }
@@ -103,6 +103,7 @@ describe("build", () => {
       "https://www.onemedical.com",
       "https://www.capitalone.com",
       "https://www.codefour.us",
+      "https://washu.edu",
       "https://access.nyc.gov",
     ]);
   });
@@ -138,7 +139,7 @@ describe("build", () => {
   test("each org link carries a small decorative logo that ships with the site", async () => {
     const html = await readDist("index.html");
     const srcs = await attrs(html, "a.org img.logo", "src");
-    expect(srcs).toHaveLength(6);
+    expect(srcs).toHaveLength(7);
     for (const src of srcs) expect(existsSync(join(dist, src))).toBe(true);
     // HTMLRewriter reports an empty attribute value as null, so check presence and emptiness directly.
     let decorative = 0;
@@ -146,7 +147,7 @@ describe("build", () => {
       .on("a.org img.logo", { element: (el) => void (el.hasAttribute("alt") && !el.getAttribute("alt") && decorative++) })
       .transform(new Response(html))
       .text();
-    expect(decorative).toBe(6);
+    expect(decorative).toBe(7);
   });
 
   test("paper is the softened warm white that complements the blues", async () => {
@@ -159,9 +160,10 @@ describe("build", () => {
     expect(items).toEqual([
       "Amazon One Medical: patient care systems",
       "Capital One: external miles transfer",
-      "Code Four (YC X25): built the redactions product",
+      "Code Four (YC X25): redactions product",
       "WashU: sim2real research",
       "access.nyc.gov: benefits access",
+      "A couple startups",
     ]);
   });
 });
