@@ -49,4 +49,13 @@ describe("dither", () => {
       expect(Math.abs(top - bottom)).toBeLessThanOrEqual(1);
     }
   });
+
+  test("pattern ends on a grid line at every edge so all four margins match", () => {
+    for (const [w, h] of [[640, 184], [390, 184], [351, 190], [1000, 200]] as const) {
+      const { cols, rows } = layout(w, h);
+      expect((cols - 1) % 4).toBe(0);
+      expect((rows - 1) % 4).toBe(0);
+      expect(isLit(cols - 1, rows - 1, cols, rows)).toBe(true);
+    }
+  });
 });

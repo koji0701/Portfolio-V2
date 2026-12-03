@@ -25,9 +25,15 @@ function density(x: number, y: number, cols: number, rows: number): number {
 
 export type Layout = { cols: number; rows: number; left: number; top: number };
 
+// Row and column 0 always carry grid dots; snapping the count to 4k + 1 makes the
+// last row and column carry them too, so the pattern closes evenly on every side.
+function snapToGrid(cells: number): number {
+  return cells < 1 ? 0 : Math.floor((cells - 1) / 4) * 4 + 1;
+}
+
 export function layout(width: number, height: number): Layout {
-  const cols = Math.max(0, Math.floor((width - 2 * GUTTER_PX) / CELL_PX));
-  const rows = Math.max(0, Math.floor((height - 2 * GUTTER_PX) / CELL_PX));
+  const cols = snapToGrid(Math.floor((width - 2 * GUTTER_PX) / CELL_PX));
+  const rows = snapToGrid(Math.floor((height - 2 * GUTTER_PX) / CELL_PX));
   return {
     cols,
     rows,
