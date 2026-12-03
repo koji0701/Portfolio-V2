@@ -146,6 +146,12 @@ a.org {
   margin: 0 calc(-1 * var(--pad));
 }
 
+@media (max-width: 520px) {
+  .figure {
+    aspect-ratio: 640 / 150;
+  }
+}
+
 .figure + .rule {
   margin-top: 0;
 }
