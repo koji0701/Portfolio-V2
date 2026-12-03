@@ -1,7 +1,5 @@
-import { inject } from "@vercel/analytics";
+import "./analytics";
 import { mountCube } from "./cube/scene";
-
-inject();
 
 const cube = document.getElementById("cube");
 if (cube) {

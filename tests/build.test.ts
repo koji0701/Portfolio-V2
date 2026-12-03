@@ -60,4 +60,38 @@ describe("build", () => {
   test("404 links home", async () => {
     expect(await attrs(await readDist("404.html"), "a", "href")).toContain("/");
   });
+
+  test("figgie keeps every section heading", async () => {
+    expect(await text(await readDist("figgie-benchmark.html"), "h1, h2, h3")).toEqual([
+      "Figgie-Bench",
+      "What is Figgie?",
+      "Benchmark Design",
+      "How They Ranked",
+      "Interesting Findings",
+      "Finding 01: GPT scored 728 while holding zero goal-suit cards",
+      "Finding 02: Zero deception across all 10 trials",
+      "Why Figgie Tests the Right Things",
+      "Token Usage",
+      "Training Signal Value",
+    ]);
+  });
+
+  test("figgie keeps the results table", async () => {
+    let rows = 0;
+    await new HTMLRewriter()
+      .on("tr", { element: () => void rows++ })
+      .transform(new Response(await readDist("figgie-benchmark.html")))
+      .text();
+    expect(rows).toBe(7);
+  });
+
+  test("figgie drops the old fonts", async () => {
+    const html = await readDist("figgie-benchmark.html");
+    expect(html).not.toContain("fonts.googleapis.com");
+    expect(html).not.toContain("<style");
+  });
+
+  test("figgie links home", async () => {
+    expect(await attrs(await readDist("figgie-benchmark.html"), "a", "href")).toContain("/");
+  });
 });
